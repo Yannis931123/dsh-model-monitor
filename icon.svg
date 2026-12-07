@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#1f6feb"/>
+  <!-- 三条速度条：代表按延迟排序的模型 -->
+  <rect x="12" y="17" width="40" height="7" rx="3.5" fill="#3fb950"/>
+  <rect x="12" y="28.5" width="28" height="7" rx="3.5" fill="#d29922"/>
+  <rect x="12" y="40" width="16" height="7" rx="3.5" fill="#f85149"/>
+  <!-- 监测游标 -->
+  <path d="M46 45 l6 6 M52 45 l-6 6" stroke="#c9d1d9" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+</svg>

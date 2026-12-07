@@ -1,0 +1,8 @@
+- insert:
+    - id: model-monitor
+      name: '@local/model-monitor'
+      config:
+        port: 8792
+        intervalMinutes: 10
+        timeoutSeconds: 120
+        concurrency: 5

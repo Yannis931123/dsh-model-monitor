@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model latency monitor",
+    "description": "Probes model latency, end-to-end time, and availability across channels, then groups and ranks them with recommendation markers."
+  }
+}
