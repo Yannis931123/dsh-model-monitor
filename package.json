@@ -14,9 +14,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yannis931123/dsh-model-monitor"
+    "url": "https://github.com/Yannis931123/dsh-model-monitor"
   },
-  "homepage": "https://github.com/yannis931123/dsh-model-monitor#readme",
+  "homepage": "https://github.com/Yannis931123/dsh-model-monitor#readme",
   "license": "MIT",
   "exports": {
     ".": "./lib/index.js",

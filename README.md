@@ -4,6 +4,15 @@
 
 > 这是给 [DSH（DeepSeek Harness）](https://www.deepseek.com) 用的插件。它读取本机 Jet Hub 网关（`127.0.0.1:8326`）的模型列表，并为每个模型发一次真实请求来测量延迟。
 
+**仓库**：<https://github.com/Yannis931123/dsh-model-monitor>
+
+```bash
+git clone https://github.com/Yannis931123/dsh-model-monitor.git
+cd dsh-model-monitor && pnpm install --ignore-scripts
+```
+
+详细安装步骤见 [docs/INSTALL.md](docs/INSTALL.md)。
+
 ## 只测有积分的渠道
 
 默认**只采样有额度的渠道**，不是把网关里所有模型都打一遍。
@@ -52,7 +61,7 @@
 ### 方式一：从本仓库目录安装（推荐）
 
 ```bash
-git clone <this-repo> dsh-model-monitor
+git clone https://github.com/Yannis931123/dsh-model-monitor.git dsh-model-monitor
 cd dsh-model-monitor
 ```
 

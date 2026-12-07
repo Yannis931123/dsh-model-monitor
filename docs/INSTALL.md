@@ -5,7 +5,7 @@
 ## 方式一：克隆后目录安装（最稳）
 
 ```bash
-git clone https://github.com/yannis931123/dsh-model-monitor.git
+git clone https://github.com/Yannis931123/dsh-model-monitor.git
 cd dsh-model-monitor
 pnpm install --ignore-scripts
 ```
