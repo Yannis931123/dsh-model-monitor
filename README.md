@@ -4,6 +4,19 @@
 
 > 这是给 [DSH（DeepSeek Harness）](https://www.deepseek.com) 用的插件。它读取本机 Jet Hub 网关（`127.0.0.1:8326`）的模型列表，并为每个模型发一次真实请求来测量延迟。
 
+## 只测有积分的渠道
+
+默认**只采样有额度的渠道**，不是把网关里所有模型都打一遍。
+
+判定依据来自 Jet Hub 自己的状态：
+
+1. `~/.dsh/jet-hub/cache/balance-readings.json` 里该渠道积分 > 0；
+2. `~/.dsh/jet-hub/state.json` 里该渠道至少有一个启用账号（余额缓存可能滞后）。
+
+任一条满足即纳入。实测效果：**217 个可对话模型 → 141 个**（跳过 76 个必然失败的请求）。
+
+想改回全量，把 `onlyWithCredits` 设为 `false`。
+
 ## 特性
 
 | 能力 | 说明 |
@@ -61,7 +74,7 @@ dsh plugin --profile <你的profile> add link:<克隆路径>
 
 ```yaml
 - id: model-monitor
-  name: '@local/model-monitor'
+  name: 'dsh-model-monitor'
   config:
     port: 8792              # 本机服务端口
     gateway: 'http://127.0.0.1:8326'   # 网关地址

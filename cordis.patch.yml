@@ -1,8 +1,9 @@
-- insert:
+﻿- insert:
     - id: model-monitor
-      name: '@local/model-monitor'
+      name: 'dsh-model-monitor'
       config:
         port: 8792
         intervalMinutes: 10
         timeoutSeconds: 120
-        concurrency: 5
+        concurrency: 4
+        onlyWithCredits: true

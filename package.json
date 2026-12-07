@@ -1,9 +1,23 @@
 {
-  "name": "@local/model-monitor",
+  "name": "dsh-model-monitor",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Jet Hub 模型响应速度实时监控面板",
+  "description": "DSH 插件：后台监控 Jet Hub 各渠道模型的响应速度，按渠道聚合排序并给出推荐标记",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "latency",
+    "monitor",
+    "jet-hub"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yannis931123/dsh-model-monitor"
+  },
+  "homepage": "https://github.com/yannis931123/dsh-model-monitor#readme",
+  "license": "MIT",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
@@ -16,10 +30,14 @@
     "cordis.patch.yml",
     "locale",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "README.md",
+    "LICENSE"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
@@ -31,5 +49,8 @@
         "@deepseek-ai/dsh-client-ui-layout"
       ]
     }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
   }
 }

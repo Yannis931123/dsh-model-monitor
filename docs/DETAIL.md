@@ -45,7 +45,7 @@ Jet Hub 有几十个渠道、上百个模型，同一个模型今天是 300ms、
 ```yaml
 - insert:
     - id: model-monitor
-      name: '@local/model-monitor'
+      name: 'dsh-model-monitor'
       config:
         port: 8792              # 本机网关端口
         intervalMinutes: 10     # 自动采样周期
