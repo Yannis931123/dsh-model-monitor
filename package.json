@@ -52,5 +52,8 @@
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.19.0"
-  }
+  },
+  "bundleDependencies": [
+    "@deepseek-ai/schemastery"
+  ]
 }

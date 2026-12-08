@@ -13,6 +13,22 @@ cd dsh-model-monitor && pnpm install --ignore-scripts
 
 详细安装步骤见 [docs/INSTALL.md](docs/INSTALL.md)。
 
+### 离线安装（Release 附件）
+
+GitHub [Releases](https://github.com/Yannis931123/dsh-model-monitor/releases) 页面提供
+`dsh-model-monitor-<版本>.tgz` 安装包（依赖已内置，无需联网）：
+
+```bash
+# 1. 下载 dsh-model-monitor-1.1.2.tgz
+# 2. 在 DSH 里：插件（Plugins）→ 添加插件 → 选择本地 tgz 文件
+```
+
+或命令行：
+
+```bash
+dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.1.2.tgz
+```
+
 ## 只测有积分的渠道
 
 默认**只采样有额度的渠道**，不是把网关里所有模型都打一遍。
