@@ -1,9 +1,14 @@
-﻿- insert:
+- insert:
     - id: model-monitor
       name: 'dsh-model-monitor'
       config:
         port: 8792
-        intervalMinutes: 10
         timeoutSeconds: 120
         concurrency: 4
         onlyWithCredits: true
+        # 初始设置：运行时可在面板里切换，切换结果写入
+        # ~/.dsh/model-monitor/settings.json，重启后沿用。
+        #   frequencyMinutes: 0=不自动 / 1 / 30 / 60
+        #   scanScope: quick=每渠道最快1个 / full=有积分渠道全部
+        frequencyMinutes: 0
+        scanScope: full

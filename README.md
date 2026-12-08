@@ -79,18 +79,34 @@ dsh plugin --profile <你的profile> add link:<克隆路径>
 
 ## 配置
 
-在 profile 的 `cordis.patch.yml` 里改：
+面板顶部工具栏有两个下拉框，**运行时直接切换，无需改配置或重启**。
+切换结果写到 `~/.dsh/model-monitor/settings.json`，重启后沿用。
+
+### 刷新频率
+
+| 选项 | 周期 | 扫描范围 | 说明 |
+|---|---|---|---|
+| 1 分钟 | 60 秒 | **强制快速** | 完整扫描一轮约 4 分钟，跑不完 |
+| 30 分钟 | 30 分 | 完整 | |
+| 1 小时 | 60 分 | 完整 | 最省额度 |
+| 不自动刷新 | — | 完整 | **默认**：只在点「立即采样」时跑 |
+
+### 扫描范围
+
+| 范围 | 模型数 | 耗时 | 说明 |
+|---|---|---|---|
+| **快速** | 每渠道 1 个（约 9~10 个） | 约 10 秒 | 只看「哪家现在能用」 |
+| **完整** | 有积分渠道全部（约 120 个） | 约 4 分钟 | 全部模型明细 |
+
+想改初始值，编辑 profile 的 `cordis.patch.yml`：
 
 ```yaml
-- id: model-monitor
-  name: 'dsh-model-monitor'
-  config:
-    port: 8792              # 本机服务端口
-    gateway: 'http://127.0.0.1:8326'   # 网关地址
-    intervalMinutes: 10     # 后台采样周期，0 = 关闭自动采样
-    timeoutSeconds: 120     # 单模型超时
-    concurrency: 4          # 并发数
+config:
+  frequencyMinutes: 0     # 0=不自动 / 1 / 30 / 60
+  scanScope: full         # quick / full
 ```
+
+> 1 分钟档下 `scanScope` 会被后台强制为 `quick`，面板里该下拉框也会禁用。
 
 ## 它怎么工作
 
