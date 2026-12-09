@@ -4,3 +4,4 @@ node_modules/
 *.tmp
 samples.json
 .DS_Store
+*.tgz
