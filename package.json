@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-monitor",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "private": true,
   "type": "module",
   "description": "DSH 插件：后台监控 Jet Hub 各渠道模型的响应速度，按渠道聚合排序并给出推荐标记",
