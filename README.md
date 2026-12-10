@@ -19,14 +19,14 @@ GitHub [Releases](https://github.com/Yannis931123/dsh-model-monitor/releases) �
 `dsh-model-monitor-<版本>.tgz` 安装包（依赖已内置，无需联网）：
 
 ```bash
-# 1. 下载 dsh-model-monitor-1.1.2.tgz
+# 1. 下载 dsh-model-monitor-1.3.0.tgz
 # 2. 在 DSH 里：插件（Plugins）→ 添加插件 → 选择本地 tgz 文件
 ```
 
 或命令行：
 
 ```bash
-dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.1.2.tgz
+dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.3.0.tgz
 ```
 
 ## 只测有积分的渠道
@@ -54,6 +54,20 @@ dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.1.2.tgz
 | **剩余积分** | 渠道行显示余额，缓存为 0 时自动向 Jet Hub 实时补查 |
 | **运行时调参** | 频率 / 扫描范围面板内切换，持久化到 settings.json |
 | **自动禁用失败模型** | 连续 3 轮失败的模型自动关闭；恢复成功自动开回（可开关） |
+| **两级折叠** | 全部不可用的渠道收成一行、渠道内不可用的模型也收成一行，点击才展开 |
+
+## 两级折叠
+
+面板常同时挂着上百个渠道，其中真正有额度的只有十几个。全平铺会让「能用什么」
+这个核心信息被大量红色失败行淹没，所以做了两级折叠：
+
+| 层级 | 折叠对象 | 默认 | 展开方式 |
+|---|---|---|---|
+| 第一级 | 全部不可用的**渠道** | 收起 | 点「N 个渠道全部不可用」 |
+| 第二级 | 渠道内不可用的**模型** | 收起 | 点「N 个模型不可用」 |
+
+折叠行的字号、行高、内边距与普通渠道行严格一致（整行同为 31px），
+折叠后列表高度不会突变。
 
 ## 自动禁用失败模型
 
