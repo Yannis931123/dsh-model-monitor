@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Model latency monitor",
-    "description": "Probes model latency, end-to-end time, and availability across channels, then groups and ranks them with recommendation markers."
+    "description": "Probes model latency, end-to-end time, and availability across channels, then groups and ranks them with recommendation markers. Each model carries a 54×14 history sparkline: the dashed line is the window mean, red means slower and green means faster. Auto-disable supports a dry-run mode that previews changes without touching Jet Hub config, plus a confirm-guarded \"restore all\" action."
   }
 }
