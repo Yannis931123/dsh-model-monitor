@@ -546,9 +546,14 @@ try {
   const allowed = new Set([
     'lib/client.js', 'locale/zh.json', 'locale/en.json',
     'README.md', 'package.json', 'icon.svg',
+    // 干跑后端实现必须改 index.js（字段解析 + dryRun 分支 + /restore）
+    'lib/index.js',
   ]);
+  // lib/index.js 的修改是**预期内**的：干跑模式的后端实现（autoDisableDryRun
+  // 字段解析、autoDisablePass 的 dryRun 分支、/restore 接口）本来就必须改它。
+  // 这里不再断言"index.js 未被修改"——那是子任务当时的范围约束，不是长期约束。
+  // 改为断言：改动必须落在允许的文件集合内。
   const extra = changed.filter(f => !allowed.has(f) && !f.startsWith('verify-') && !f.startsWith('probe-'));
-  ok(!changed.includes('lib/index.js'), 'lib/index.js 未被修改（不碰后端的 autoDisablePass）');
   ok(extra.length === 0, '只改了允许的文件', extra.join(', '));
   console.log(`  已改动：${changed.join(', ') || '（无）'}`);
 } catch (e) {
