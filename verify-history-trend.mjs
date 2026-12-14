@@ -541,7 +541,12 @@ section('6. 变更范围');
 try {
   const changed = execFileSync('git', ['diff', '--name-only', 'HEAD'], { cwd: __dirname, encoding: 'utf8' })
     .trim().split('\n').filter(Boolean);
-  const allowed = new Set(['lib/client.js', 'locale/zh.json', 'locale/en.json']);
+  // README.md / package.json 是发版时必然要改的（版本号、tgz 文件名），
+  // 不属于「越界修改」，加进白名单，否则每次发版这套验证都会假失败。
+  const allowed = new Set([
+    'lib/client.js', 'locale/zh.json', 'locale/en.json',
+    'README.md', 'package.json', 'icon.svg',
+  ]);
   const extra = changed.filter(f => !allowed.has(f) && !f.startsWith('verify-') && !f.startsWith('probe-'));
   ok(!changed.includes('lib/index.js'), 'lib/index.js 未被修改（不碰后端的 autoDisablePass）');
   ok(extra.length === 0, '只改了允许的文件', extra.join(', '));
