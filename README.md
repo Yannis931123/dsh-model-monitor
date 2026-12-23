@@ -26,7 +26,7 @@ GitHub [Releases](https://github.com/Yannis931123/dsh-model-monitor/releases) �
 或命令行：
 
 ```bash
-dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.5.6.tgz
+dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.5.7.tgz
 ```
 
 ## 只测有积分的渠道
