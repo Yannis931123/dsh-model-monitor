@@ -19,14 +19,14 @@ GitHub [Releases](https://github.com/Yannis931123/dsh-model-monitor/releases) �
 `dsh-model-monitor-<版本>.tgz` 安装包（依赖已内置，无需联网）：
 
 ```bash
-# 1. 下载 dsh-model-monitor-1.5.6.tgz
+# 1. 下载 dsh-model-monitor-1.5.8.tgz
 # 2. 在 DSH 里：插件（Plugins）→ 添加插件 → 选择本地 tgz 文件
 ```
 
 或命令行：
 
 ```bash
-dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.5.7.tgz
+dsh plugin --profile <你的profile> add ./dsh-model-monitor-1.5.8.tgz
 ```
 
 ## 只测有积分的渠道
@@ -204,6 +204,21 @@ config:
 ## 额度的提醒
 
 一轮采样 = 每个可对话模型发一次请求（上百次）。默认**不自动刷新**，只在点「立即采样」时跑。如果开启 30 分钟档，一天约 48 轮；1 小时档约 24 轮。想省额度就保持默认或选 1 小时。
+
+## 打开面板为什么不用等
+
+面板**打开即渲染**：首帧先读浏览器里的一份快照（只存展示数据，不含任何凭据），
+紧接着在后台拉真值覆盖它。所以打开时不会先闪一屏空白。
+
+`/samples` 接口**不阻塞**在余额查询上：余额实时查一次要 2 秒多（走 Jet Hub 的
+`credits.balances` RPC），4 个零余额渠道就是 9 秒。v1.5.7 及以前这个查询是
+**同步** await 的，于是面板每次打开都要干等 9 秒多。现在的做法是：
+
+- 先用缓存里的余额作答（首次启动用本地余额缓存文件预填，不空一屏）；
+- 缓冲过期时**在后台**刷新，结果落到缓存里，下一轮轮询（10 秒）自然带上新值；
+- 刷新期间「积分」列末尾显示 `…`，提示正在更新。
+
+实测 `/samples` 从 **9.4 秒降到 0.22 秒**。
 
 ## 已知限制
 
